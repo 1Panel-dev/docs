@@ -84,9 +84,11 @@ schema_type: TechArticle
         **1、安装 ClamAV**
         
         ```bash
-        sudo apt install clamav clamav-daemon -y
+        sudo apt install clamav clamav-daemon clamdscan -y
         ```
 
+        1Panel 通过 `clamdscan` 命令调用 clamd 进行扫描，该命令由独立的 `clamdscan` 软件包提供，`clamav-daemon` 仅以 Recommends 方式依赖它。如果系统关闭了 recommends（例如部分 ARM 开发板镜像默认设置了 `APT::Install-Recommends "0"`），该软件包不会被安装，页面上会提示「未检测到 clamdscan 命令，请先安装！」，因此这里需要显式安装。
+        
         **2、启动 ClamAV 服务**
         
         ```bash
@@ -95,14 +97,14 @@ schema_type: TechArticle
         sudo systemctl start clamav-freshclam.service
         ```
         
-        **4、开机自启动**
+        **3、开机自启动**
 
         ```bash
         sudo systemctl enable clamav-daemon
         sudo systemctl enable clamav-freshclam.service
         ```
         
-        **5、查看 ClamAV 服务状态**
+        **4、查看 ClamAV 服务状态**
 
         ```bash
         sudo systemctl status clamav-daemon
@@ -158,6 +160,7 @@ schema_type: TechArticle
 !!! note ""
 
     - 如果 clamav 服务无法启动，请检查配置信息以及日志
+    - 页面提示「未检测到 clamdscan 命令，请先安装！」：缺少 clamdscan 命令，1Panel 通过该命令调用 clamd，Ubuntu/Debian 系统执行 `sudo apt install -y clamdscan` 安装，RedHat/CentOS 系统中该命令包含在 clamav 软件包内
     - 检查病毒库数据是否正常，在配置文件中会指定 DatabaseDirectory ，即病毒库存放位置，检查是否存在，不存在的话，手动执行一下 freshclam 命令
     - 如果手动执行 freshclam 也无法正常下载的话，可以从以下地址下载后传到该目录下
         + https://database.clamav.net/daily.cvd
