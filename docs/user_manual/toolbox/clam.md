@@ -81,8 +81,10 @@
         **1. Install ClamAV**
         
         ```bash
-        sudo apt install clamav clamav-daemon -y
+        sudo apt install clamav clamav-daemon clamdscan -y
         ```
+        
+        1Panel runs scans through the `clamdscan` command, which is shipped by the separate `clamdscan` package that `clamav-daemon` only recommends. When recommends are disabled (some ARM board images set `APT::Install-Recommends "0"` by default) the package is skipped and the page shows "clamdscan command not found, please install it first!", so it is installed explicitly here.
     
     !!! note ""
         **2. Start ClamAV services**
@@ -157,6 +159,7 @@
 !!! note ""
 
     - If ClamAV services fail to start, check configuration and logs.
+    - If the page shows "clamdscan command not found, please install it first!", the `clamdscan` command is missing. 1Panel calls clamd through it: on Ubuntu/Debian run `sudo apt install -y clamdscan`; on RedHat/CentOS it is part of the `clamav` package.
     - Verify virus database files exist at the `DatabaseDirectory` path in the config. If missing, run `freshclam` manually.
     - If `freshclam` fails to download, you can manually download these files and upload them to the database directory:
         + https://database.clamav.net/daily.cvd
