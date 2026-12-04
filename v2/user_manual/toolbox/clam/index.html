@@ -3903,8 +3903,9 @@ systemctl<span class="w"> </span>status<span class="w"> </span>clamav-freshclam.
 <div class="tabbed-block">
 <div class="admonition note">
 <p><strong>1. Install ClamAV</strong></p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>clamav<span class="w"> </span>clamav-daemon<span class="w"> </span>-y
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>clamav<span class="w"> </span>clamav-daemon<span class="w"> </span>clamdscan<span class="w"> </span>-y
 </code></pre></div>
+<p>1Panel runs scans through the <code>clamdscan</code> command, which is shipped by the separate <code>clamdscan</code> package that <code>clamav-daemon</code> only recommends. When recommends are disabled (some ARM board images set <code>APT::Install-Recommends "0"</code> by default) the package is skipped and the page shows "clamdscan command not found, please install it first!", so it is installed explicitly here.</p>
 </div>
 <div class="admonition note">
 <p><strong>2. Start ClamAV services</strong></p>
@@ -4049,6 +4050,7 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="
 <div class="admonition note">
 <ul>
 <li>If ClamAV services fail to start, check configuration and logs.</li>
+<li>If the page shows "clamdscan command not found, please install it first!", the <code>clamdscan</code> command is missing. 1Panel calls clamd through it: on Ubuntu/Debian run <code>sudo apt install -y clamdscan</code>; on RedHat/CentOS it is part of the <code>clamav</code> package.</li>
 <li>Verify virus database files exist at the <code>DatabaseDirectory</code> path in the config. If missing, run <code>freshclam</code> manually.</li>
 <li>If <code>freshclam</code> fails to download, you can manually download these files and upload them to the database directory:<ul>
 <li><a href="https://database.clamav.net/daily.cvd">https://database.clamav.net/daily.cvd</a></li>
