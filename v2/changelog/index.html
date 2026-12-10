@@ -3673,6 +3673,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v260" class="md-nav__link">
+    <span class="md-ellipsis">
+      v2.6.0
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v251" class="md-nav__link">
     <span class="md-ellipsis">
       v2.5.1
@@ -4129,6 +4138,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v260" class="md-nav__link">
+    <span class="md-ellipsis">
+      v2.6.0
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v251" class="md-nav__link">
     <span class="md-ellipsis">
       v2.5.1
@@ -4564,6 +4582,90 @@
 
 <h1 id="1panel-changelog">1Panel Changelog<a class="headerlink" href="#1panel-changelog" title="Permanent link">¶</a></h1>
 <h2 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">¶</a></h2>
+<h3 id="v260">v2.6.0<a class="headerlink" href="#v260" title="Permanent link">¶</a></h3>
+<p>2026-12-10</p>
+<div class="admonition note">
+<p class="admonition-title">New Features</p>
+<ul>
+<li><strong>Models</strong>: Added chat to model services</li>
+<li><strong>DNS Management</strong>: Added DNS record management for existing Cloudflare, Alibaba Cloud, Tencent Cloud, and AWS Route 53 accounts</li>
+<li><strong>Database</strong>: Added user management for PostgreSQL</li>
+<li><strong>Virtual Machines</strong>: Added support for attaching data disks when creating a virtual machine</li>
+<li><strong>Network Management</strong>: Added host network management</li>
+<li><strong>Cron</strong>: Scripts in the script library can now run on multiple nodes at once</li>
+<li><strong>Multi-Node</strong>: Added automatic setup of passwordless SSH when adding a panel node</li>
+<li><strong>Resource Sync</strong>: Added batch distribution of files and directories to multiple nodes</li>
+<li><strong>Application High Availability</strong>: Added database cluster backup, restore, and backup record management</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Improvements</p>
+<ul>
+<li><strong>Overview</strong>: Removed deleted container bridges from the network interface list in traffic monitoring</li>
+<li><strong>App Store</strong>: Current and target configurations can now be compared before upgrading, even if the installed version is no longer listed</li>
+<li><strong>Models</strong>: Improved shared GPU memory detection on NVIDIA Thor and isolated GPU monitoring failures so they no longer affect other devices</li>
+<li><strong>Models</strong>: Model services now support provider-specific account types. Users can fetch model lists automatically or maintain them manually</li>
+<li><strong>Models</strong>: vLLM now supports four-node GB10 clusters with a choice of nodes and communication addresses. Improved recipe parameter selection and startup wait times for multi-node deployments</li>
+<li><strong>Models</strong>: Added a dedicated standard vLLM image for Qwen4. GB10 deployments now support Qwen3.8 and use updated defaults for DeepSeek V4.1 Flash 1017</li>
+<li><strong>Models</strong>: vLLM instances now support configurable shared memory and notes. Improved configuration loading, previews, and log access</li>
+<li><strong>Agents</strong>: Added the missing MiniMax M4 model capabilities to the OpenClaw configuration</li>
+<li><strong>Websites</strong>: Creating a PHP site preserves its existing index file. When converting between static and PHP sites, users can choose whether to generate a default index file</li>
+<li><strong>Websites</strong>: Added drag-and-drop ordering in the site list and a site switcher with search on the settings page</li>
+<li><strong>Websites</strong>: When creating a site on a nonstandard port, users can allow that port through the firewall</li>
+<li><strong>Websites</strong>: HTTPS redirects can now use port 443 or the HTTPS port configured in OpenResty</li>
+<li><strong>Websites</strong>: Binding a certificate now highlights site domains it does not cover</li>
+<li><strong>Websites</strong>: Added batch runtime switching for PHP sites and batch conversion of static sites to PHP</li>
+<li><strong>Websites</strong>: Reverse proxies now support backend port connectivity checks and batch cache clearing</li>
+<li><strong>Certificates</strong>: Certificates can now be uploaded while OpenResty is stopped</li>
+<li><strong>Runtime</strong>: PHP builds now show progress in real time and continue after individual extension installation failures, listing the failed extensions</li>
+<li><strong>Database</strong>: Added support for PostgreSQL 19</li>
+<li><strong>Database</strong>: Rollback backups are now retained if both restore and rollback fail. PostgreSQL rollbacks also restore permissions</li>
+<li><strong>Containers</strong>: Added an option to force an image pull before rebuilding a Compose project</li>
+<li><strong>File Browser</strong>: SSH-related files can now be viewed and downloaded</li>
+<li><strong>File Browser</strong>: The context menu now supports copying, cutting, compressing, changing permissions, and deleting files in batches. Archive extraction now offers a choice of whether to overwrite existing files</li>
+<li><strong>File Browser</strong>: Improved file list loading for large directories</li>
+<li><strong>Monitoring</strong>: Monitoring data covering long periods can now be exported in batches</li>
+<li><strong>Terminal</strong>: Saving a host connection can now set up passwordless SSH automatically</li>
+<li><strong>Terminal</strong>: The host list now supports filtering by username, sorting by IP address or port, and choosing which columns to show and in what order</li>
+<li><strong>Cron</strong>: Websites can now be started and stopped on a schedule or backed up by group. Group backups automatically include newly added sites</li>
+<li><strong>Cron</strong>: Run history now shows how many scheduled runs were skipped while the previous run was still active</li>
+<li><strong>Toolbox</strong>: Fail2ban now supports switching SSH detection modes and better recognizes failed logins on Debian 13 and the UFW firewall</li>
+<li><strong>Multi-Node</strong>: The node list and overview now show GPU models and memory usage. The overview also supports renaming nodes and switching between available nodes</li>
+<li><strong>Website Monitoring</strong>: Request logs and CSV exports now show the domain that visitors accessed</li>
+<li><strong>Resource Sync</strong>: PHP extension templates and certificates can now be synchronized to multiple nodes in batches</li>
+<li><strong>Application High Availability</strong>: Added support for changing the cluster administrator password and repairing credentials after a failed password change</li>
+<li><strong>Panel Settings</strong>: Synchronization now preserves manually imported panel HTTPS certificates</li>
+<li><strong>System</strong>: Strengthened local API token validation and page content escaping, and updated dependencies with known security issues</li>
+<li><strong>System</strong>: Deletion dialogs now display resource names and can fill in the confirmation text with one click</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Bug Fixes</p>
+<ul>
+<li><strong>App Store</strong>: Fixed the app list failing to load when an upgrade template lacked the installed service</li>
+<li><strong>App Store</strong>: Fixed installed version information being lost after an offline App Store sync</li>
+<li><strong>App Store</strong>: Fixed Redis service address resolution and incorrect restart policy assignment in multi-service apps</li>
+<li><strong>Models</strong>: Fixed Intel vLLM upgrades failing when the image build tag changed</li>
+<li><strong>Models</strong>: Fixed model service verification results not being saved</li>
+<li><strong>Agents</strong>: Fixed DeepSeek Harness and OctoP opening the wrong page when launched after installation from the App Store</li>
+<li><strong>Agents</strong>: Fixed OpenClaw failing to recognize OpenRouter models</li>
+<li><strong>Agents</strong>: Fixed incorrect model service status detection and loss of account types during batch agent installation</li>
+<li><strong>Websites</strong>: Fixed backup failures for sites using a local PHP runtime</li>
+<li><strong>Websites</strong>: Fixed parsing of addresses containing variables in braces in Nginx configurations</li>
+<li><strong>Websites</strong>: Fixed an issue that could expose source code or disable password protection in protected directories when switching PHP versions</li>
+<li><strong>Runtime</strong>: Fixed live logs stopping after Java restarts and large runtime logs downloading as empty files or opening slowly in the preview</li>
+<li><strong>Database</strong>: Fixed the Redis terminal creating duplicate client containers and connection failures when switching instances</li>
+<li><strong>File Browser</strong>: Prevented copied or cut files from overwriting themselves when pasted back into their original location</li>
+<li><strong>Firewall</strong>: Fixed the port forwarding page failing to open on systems using nftables</li>
+<li><strong>Cron</strong>: Fixed a scheduling issue that prevented imported tasks from running after they were configured and enabled</li>
+<li><strong>Toolbox</strong>: Fixed an issue that disabled scheduled scan rules when the virus scan page was opened without clamdscan installed</li>
+<li><strong>Toolbox</strong>: Fixed changes to the Fail2ban ban duration overwriting incremental ban settings</li>
+<li><strong>Multi-Node</strong>: Fixed false missing-license warnings when switching to a Community Edition node and licenses becoming unbound when editing a node</li>
+<li><strong>Log Audit</strong>: Fixed live website log tracking stopping after the logs were cleared</li>
+<li><strong>Panel Settings</strong>: Fixed custom webhooks such as WxPusher failing to save because successful test responses were treated as failures</li>
+<li><strong>Panel Settings</strong>: Fixed incorrect panel service file permissions after reverting from Enterprise Edition to Community Edition</li>
+</ul>
+</div>
 <h3 id="v251">v2.5.1<a class="headerlink" href="#v251" title="Permanent link">¶</a></h3>
 <p>2026-11-12</p>
 <div class="admonition note">
