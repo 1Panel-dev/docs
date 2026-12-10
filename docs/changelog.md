@@ -7,6 +7,86 @@ hide:
 
 ## Release Notes
 
+### v2.6.0
+
+2026-12-10
+
+!!! note "New Features"
+
+    - **Models**: Added chat to model services
+    - **DNS Management**: Added DNS record management for existing Cloudflare, Alibaba Cloud, Tencent Cloud, and AWS Route 53 accounts
+    - **Database**: Added user management for PostgreSQL
+    - **Virtual Machines**: Added support for attaching data disks when creating a virtual machine
+    - **Network Management**: Added host network management
+    - **Cron**: Scripts in the script library can now run on multiple nodes at once
+    - **Multi-Node**: Added automatic setup of passwordless SSH when adding a panel node
+    - **Resource Sync**: Added batch distribution of files and directories to multiple nodes
+    - **Application High Availability**: Added database cluster backup, restore, and backup record management
+
+!!! note "Improvements"
+
+    - **Overview**: Removed deleted container bridges from the network interface list in traffic monitoring
+    - **App Store**: Current and target configurations can now be compared before upgrading, even if the installed version is no longer listed
+    - **Models**: Improved shared GPU memory detection on NVIDIA Thor and isolated GPU monitoring failures so they no longer affect other devices
+    - **Models**: Model services now support provider-specific account types. Users can fetch model lists automatically or maintain them manually
+    - **Models**: vLLM now supports four-node GB10 clusters with a choice of nodes and communication addresses. Improved recipe parameter selection and startup wait times for multi-node deployments
+    - **Models**: Added a dedicated standard vLLM image for Qwen4. GB10 deployments now support Qwen3.8 and use updated defaults for DeepSeek V4.1 Flash 1017
+    - **Models**: vLLM instances now support configurable shared memory and notes. Improved configuration loading, previews, and log access
+    - **Agents**: Added the missing MiniMax M4 model capabilities to the OpenClaw configuration
+    - **Websites**: Creating a PHP site preserves its existing index file. When converting between static and PHP sites, users can choose whether to generate a default index file
+    - **Websites**: Added drag-and-drop ordering in the site list and a site switcher with search on the settings page
+    - **Websites**: When creating a site on a nonstandard port, users can allow that port through the firewall
+    - **Websites**: HTTPS redirects can now use port 443 or the HTTPS port configured in OpenResty
+    - **Websites**: Binding a certificate now highlights site domains it does not cover
+    - **Websites**: Added batch runtime switching for PHP sites and batch conversion of static sites to PHP
+    - **Websites**: Reverse proxies now support backend port connectivity checks and batch cache clearing
+    - **Certificates**: Certificates can now be uploaded while OpenResty is stopped
+    - **Runtime**: PHP builds now show progress in real time and continue after individual extension installation failures, listing the failed extensions
+    - **Database**: Added support for PostgreSQL 19
+    - **Database**: Rollback backups are now retained if both restore and rollback fail. PostgreSQL rollbacks also restore permissions
+    - **Containers**: Added an option to force an image pull before rebuilding a Compose project
+    - **File Browser**: SSH-related files can now be viewed and downloaded
+    - **File Browser**: The context menu now supports copying, cutting, compressing, changing permissions, and deleting files in batches. Archive extraction now offers a choice of whether to overwrite existing files
+    - **File Browser**: Improved file list loading for large directories
+    - **Monitoring**: Monitoring data covering long periods can now be exported in batches
+    - **Terminal**: Saving a host connection can now set up passwordless SSH automatically
+    - **Terminal**: The host list now supports filtering by username, sorting by IP address or port, and choosing which columns to show and in what order
+    - **Cron**: Websites can now be started and stopped on a schedule or backed up by group. Group backups automatically include newly added sites
+    - **Cron**: Run history now shows how many scheduled runs were skipped while the previous run was still active
+    - **Toolbox**: Fail2ban now supports switching SSH detection modes and better recognizes failed logins on Debian 13 and the UFW firewall
+    - **Multi-Node**: The node list and overview now show GPU models and memory usage. The overview also supports renaming nodes and switching between available nodes
+    - **Website Monitoring**: Request logs and CSV exports now show the domain that visitors accessed
+    - **Resource Sync**: PHP extension templates and certificates can now be synchronized to multiple nodes in batches
+    - **Application High Availability**: Added support for changing the cluster administrator password and repairing credentials after a failed password change
+    - **Panel Settings**: Synchronization now preserves manually imported panel HTTPS certificates
+    - **System**: Strengthened local API token validation and page content escaping, and updated dependencies with known security issues
+    - **System**: Deletion dialogs now display resource names and can fill in the confirmation text with one click
+
+!!! note "Bug Fixes"
+
+    - **App Store**: Fixed the app list failing to load when an upgrade template lacked the installed service
+    - **App Store**: Fixed installed version information being lost after an offline App Store sync
+    - **App Store**: Fixed Redis service address resolution and incorrect restart policy assignment in multi-service apps
+    - **Models**: Fixed Intel vLLM upgrades failing when the image build tag changed
+    - **Models**: Fixed model service verification results not being saved
+    - **Agents**: Fixed DeepSeek Harness and OctoP opening the wrong page when launched after installation from the App Store
+    - **Agents**: Fixed OpenClaw failing to recognize OpenRouter models
+    - **Agents**: Fixed incorrect model service status detection and loss of account types during batch agent installation
+    - **Websites**: Fixed backup failures for sites using a local PHP runtime
+    - **Websites**: Fixed parsing of addresses containing variables in braces in Nginx configurations
+    - **Websites**: Fixed an issue that could expose source code or disable password protection in protected directories when switching PHP versions
+    - **Runtime**: Fixed live logs stopping after Java restarts and large runtime logs downloading as empty files or opening slowly in the preview
+    - **Database**: Fixed the Redis terminal creating duplicate client containers and connection failures when switching instances
+    - **File Browser**: Prevented copied or cut files from overwriting themselves when pasted back into their original location
+    - **Firewall**: Fixed the port forwarding page failing to open on systems using nftables
+    - **Cron**: Fixed a scheduling issue that prevented imported tasks from running after they were configured and enabled
+    - **Toolbox**: Fixed an issue that disabled scheduled scan rules when the virus scan page was opened without clamdscan installed
+    - **Toolbox**: Fixed changes to the Fail2ban ban duration overwriting incremental ban settings
+    - **Multi-Node**: Fixed false missing-license warnings when switching to a Community Edition node and licenses becoming unbound when editing a node
+    - **Log Audit**: Fixed live website log tracking stopping after the logs were cleared
+    - **Panel Settings**: Fixed custom webhooks such as WxPusher failing to save because successful test responses were treated as failures
+    - **Panel Settings**: Fixed incorrect panel service file permissions after reverting from Enterprise Edition to Community Edition
+
 ### v2.5.1
 
 2026-11-12
