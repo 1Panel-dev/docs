@@ -3673,6 +3673,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v261" class="md-nav__link">
+    <span class="md-ellipsis">
+      v2.6.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v260" class="md-nav__link">
     <span class="md-ellipsis">
       v2.6.0
@@ -4138,6 +4147,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#v261" class="md-nav__link">
+    <span class="md-ellipsis">
+      v2.6.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#v260" class="md-nav__link">
     <span class="md-ellipsis">
       v2.6.0
@@ -4582,6 +4600,42 @@
 
 <h1 id="1panel-changelog">1Panel Changelog<a class="headerlink" href="#1panel-changelog" title="Permanent link">¶</a></h1>
 <h2 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">¶</a></h2>
+<h3 id="v261">v2.6.1<a class="headerlink" href="#v261" title="Permanent link">¶</a></h3>
+<p>2026-12-15</p>
+<div class="admonition note">
+<p class="admonition-title">New Features</p>
+<ul>
+<li><strong>Websites</strong>: Added support for custom package mirrors when building OpenResty modules</li>
+<li><strong>Terminal</strong>: Users can now connect to a server directly from the host list</li>
+<li><strong>Cron</strong>: Added a choice of compression formats for directory backups, log backups, and website log rotation</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Improvements</p>
+<ul>
+<li><strong>App Store</strong>: Administrators can now include child nodes when manually syncing the remote app catalog on the primary node</li>
+<li><strong>App Store</strong>: When installing an app or creating a runtime, users can click its status in the list to view the task log</li>
+<li><strong>App Store</strong>: Organized the settings page into functional groups</li>
+<li><strong>App Store</strong>: The panel now shows how many apps and runtimes must be removed before switching custom repositories</li>
+<li><strong>Models</strong>: Improved resource usage reporting in the vLLM deployment list</li>
+<li><strong>Agents</strong>: Users can now view and edit installation parameters from the agent list</li>
+<li><strong>Database</strong>: Improved validation and guidance for MySQL database names and usernames</li>
+<li><strong>Containers</strong>: Improved image update checks and status messages when a registry is unavailable</li>
+<li><strong>Containers</strong>: The Compose project list can now be sorted by name, creation time, or status</li>
+<li><strong>Containers</strong>: Improved container resource usage reporting in Compose project details</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Bug Fixes</p>
+<ul>
+<li><strong>App Store</strong>: Fixed an issue that hid some AI apps from the Installed and Updates lists</li>
+<li><strong>App Store</strong>: Fixed issues starting, stopping, and restarting multi-node vLLM deployments on GB10 systems</li>
+<li><strong>Models</strong>: Fixed missing usage data for some Intel integrated GPUs</li>
+<li><strong>Websites</strong>: Fixed a false domain mismatch warning when creating a site with a wildcard certificate</li>
+<li><strong>Containers</strong>: Fixed lost drafts and stale container status after starting, stopping, or restarting a Compose project</li>
+<li><strong>Terminal</strong>: Fixed incorrect sorting of IPv4 addresses in the host list</li>
+</ul>
+</div>
 <h3 id="v260">v2.6.0<a class="headerlink" href="#v260" title="Permanent link">¶</a></h3>
 <p>2026-12-10</p>
 <div class="admonition note">
