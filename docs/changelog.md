@@ -7,6 +7,38 @@ hide:
 
 ## Release Notes
 
+### v2.6.1
+
+2026-12-15
+
+!!! note "New Features"
+
+    - **Websites**: Added support for custom package mirrors when building OpenResty modules
+    - **Terminal**: Users can now connect to a server directly from the host list
+    - **Cron**: Added a choice of compression formats for directory backups, log backups, and website log rotation
+
+!!! note "Improvements"
+
+    - **App Store**: Administrators can now include child nodes when manually syncing the remote app catalog on the primary node
+    - **App Store**: When installing an app or creating a runtime, users can click its status in the list to view the task log
+    - **App Store**: Organized the settings page into functional groups
+    - **App Store**: The panel now shows how many apps and runtimes must be removed before switching custom repositories
+    - **Models**: Improved resource usage reporting in the vLLM deployment list
+    - **Agents**: Users can now view and edit installation parameters from the agent list
+    - **Database**: Improved validation and guidance for MySQL database names and usernames
+    - **Containers**: Improved image update checks and status messages when a registry is unavailable
+    - **Containers**: The Compose project list can now be sorted by name, creation time, or status
+    - **Containers**: Improved container resource usage reporting in Compose project details
+
+!!! note "Bug Fixes"
+
+    - **App Store**: Fixed an issue that hid some AI apps from the Installed and Updates lists
+    - **App Store**: Fixed issues starting, stopping, and restarting multi-node vLLM deployments on GB10 systems
+    - **Models**: Fixed missing usage data for some Intel integrated GPUs
+    - **Websites**: Fixed a false domain mismatch warning when creating a site with a wildcard certificate
+    - **Containers**: Fixed lost drafts and stale container status after starting, stopping, or restarting a Compose project
+    - **Terminal**: Fixed incorrect sorting of IPv4 addresses in the host list
+
 ### v2.6.0
 
 2026-12-10
