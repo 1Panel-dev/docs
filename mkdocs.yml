@@ -68,7 +68,6 @@ plugins:
 ## content nav
 nav:
   - Introduction: index.md
-  - Changelog: changelog.md
   - Get Started:
     - Quick Start: quick_start.md
     - Advanced Installation Instructions: installation.md
@@ -139,3 +138,4 @@ nav:
     - Building from Source: dev_manual/build_from_source.md
     - API Manual: dev_manual/api_manual.md
     - More Information: https://deepwiki.com/1Panel-dev/1Panel
+  - Changelog: changelog.md
