@@ -68,6 +68,7 @@ plugins:
 ## content nav
 nav:
   - Introduction: index.md
+  - Changelog: changelog.md
   - Get Started:
     - Quick Start: quick_start.md
     - Advanced Installation Instructions: installation.md
